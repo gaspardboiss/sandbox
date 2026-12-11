@@ -171,4 +171,1043 @@
             background-size: cover;
             background-position: center;
             background-attachment: fixed;
-            padding: 0 6% 90
+            padding: 0 6% 90px;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 30% 40%, rgba(8, 8, 8, 0.25), rgba(8, 8, 8, 0.85) 95%);
+            z-index: 1;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0; width: 100%; height: 220px;
+            background: linear-gradient(to top, var(--bg-main), transparent);
+            z-index: 2;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 3;
+            max-width: 1240px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .hero-kicker {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            color: var(--accent);
+            margin-bottom: 18px;
+            font-weight: 500;
+        }
+
+        .hero-kicker::before {
+            content: '';
+            width: 32px;
+            height: 1px;
+            background: var(--accent);
+        }
+
+        .hero-title {
+            font-family: var(--font-display);
+            font-size: clamp(2.8rem, 6.5vw, 5.4rem);
+            font-weight: 800;
+            letter-spacing: -1px;
+            line-height: 1.02;
+            text-transform: uppercase;
+            margin-bottom: 24px;
+            color: var(--text-main);
+        }
+
+        .hero-bottom-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            border-top: 1px solid var(--border-subtle);
+            padding-top: 22px;
+        }
+
+        .hero-subtitle {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            letter-spacing: 3px;
+            font-weight: 400;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .hero-subtitle .sep {
+            color: var(--accent);
+        }
+
+        .scroll-hint {
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: color 0.3s;
+        }
+
+        .scroll-hint:hover {
+            color: var(--accent);
+        }
+
+        /* --- SECTION PORTFOLIO & GRILLE BENTO ÉDITORIALE --- */
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 80px 30px 100px;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 50px;
+            border-bottom: 1px solid var(--border-subtle);
+            padding-bottom: 20px;
+        }
+
+        .section-title {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .section-meta {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 24px;
+        }
+
+        /* Disposition rythmée asymétrique */
+        .card {
+            position: relative;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: 12px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s, box-shadow 0.5s;
+        }
+
+        .card.span-12 { grid-column: span 12; }
+        .card.span-7  { grid-column: span 7; aspect-ratio: 16/10; }
+        .card.span-5  { grid-column: span 5; aspect-ratio: 4/3.6; }
+        .card.span-6  { grid-column: span 6; aspect-ratio: 16/10; }
+
+        .card.card-dod {
+            grid-column: span 12;
+            aspect-ratio: auto;
+            width: 100%;
+        }
+        .card.card-dod .card-img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .card-inner {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1), filter 0.6s ease;
+            filter: brightness(0.82) contrast(1.04);
+        }
+
+        .card-img.adjust-archi4 {
+            object-position: center 79%;
+        }
+
+        .cropped-thumbnail {
+            transform: scale(1.22);
+            transform-origin: center;
+        }
+
+        /* Badge index de bobine en haut à gauche */
+        .card-index {
+            position: absolute;
+            top: 22px;
+            left: 24px;
+            z-index: 3;
+            font-size: 0.72rem;
+            font-weight: 500;
+            letter-spacing: 2px;
+            color: var(--text-main);
+            background: rgba(8, 8, 8, 0.65);
+            backdrop-filter: blur(8px);
+            padding: 6px 12px;
+            border-radius: 50px;
+            border: 1px solid var(--border-subtle);
+            transition: border-color 0.3s, color 0.3s;
+        }
+
+        .card:hover .card-index {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        /* Voile inférieur moderne */
+        .card-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(8,8,8,0.05) 35%, rgba(8,8,8,0.92) 100%);
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            padding: 32px;
+            pointer-events: none;
+            z-index: 2;
+            gap: 20px;
+        }
+
+        .card-text-group {
+            max-width: 75%;
+        }
+
+        .card-title {
+            font-family: var(--font-display);
+            font-size: 1.55rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            color: var(--text-main);
+            line-height: 1.15;
+            transition: color 0.3s ease;
+        }
+
+        .card-subtitle {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            margin-top: 6px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        /* NOUVEAU BOUTON : Pillule d'action avec flèche diagonale */
+        .card-action-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 11px 20px;
+            border-radius: 50px;
+            background: rgba(243, 241, 237, 0.08);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(243, 241, 237, 0.18);
+            color: var(--text-main);
+            font-size: 0.72rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.8px;
+            white-space: nowrap;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .card-action-pill .arrow-icon {
+            display: inline-block;
+            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+            font-size: 0.85rem;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            border-color: var(--border-hover);
+            box-shadow: 0 24px 50px rgba(0, 0, 0, 0.75), 0 0 0 1px var(--accent-glow);
+        }
+
+        .card:hover .card-img {
+            transform: scale(1.06);
+            filter: brightness(0.98) contrast(1.06);
+        }
+
+        .card:hover .cropped-thumbnail {
+            transform: scale(1.28);
+        }
+
+        .card:hover .card-action-pill {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: #080808;
+        }
+
+        .card:hover .card-action-pill .arrow-icon {
+            transform: translate(3px, -3px);
+        }
+
+        /* --- FOOTER ÉDITORIAL --- */
+        .footer {
+            background: #050505;
+            border-top: 1px solid var(--border-subtle);
+            padding: 100px 30px 50px;
+        }
+
+        .footer-grid {
+            max-width: 1140px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 80px;
+        }
+
+        .footer-heading {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+            color: var(--text-main);
+        }
+
+        .footer-desc {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 30px;
+        }
+
+        .contact-form input, .contact-form textarea {
+            width: 100%;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            padding: 16px 20px;
+            color: var(--text-main);
+            border-radius: 8px;
+            margin-bottom: 18px;
+            font-family: var(--font-body);
+            font-size: 0.9rem;
+            transition: border-color 0.3s, background 0.3s;
+        }
+
+        .contact-form input:focus, .contact-form textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+            background: var(--bg-elevated);
+        }
+
+        .submit-btn {
+            background: var(--text-main);
+            color: #080808;
+            border: none;
+            padding: 16px 36px;
+            border-radius: 50px;
+            font-family: var(--font-body);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            cursor: pointer;
+            font-size: 0.78rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: background 0.3s, transform 0.3s;
+        }
+
+        .submit-btn:hover {
+            background: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        .contact-info-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: 12px;
+            padding: 36px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .info-item {
+            margin-bottom: 24px;
+        }
+
+        .info-label {
+            display: block;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--accent);
+            margin-bottom: 4px;
+        }
+
+        .info-value {
+            font-size: 1.05rem;
+            color: var(--text-main);
+            transition: color 0.3s;
+        }
+
+        .info-value a:hover {
+            color: var(--accent);
+        }
+
+        .copyright {
+            max-width: 1140px;
+            margin: 70px auto 0;
+            padding-top: 25px;
+            border-top: 1px solid var(--border-subtle);
+            display: flex;
+            justify-content: space-between;
+            color: var(--text-muted);
+            font-size: 0.78rem;
+            letter-spacing: 1px;
+        }
+
+        /* --- MODALE & LIGHTBOX CINÉMA --- */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 99999;
+            background: rgba(6, 6, 6, 0.96);
+            backdrop-filter: blur(18px);
+            overflow-y: auto;
+            padding: 40px 20px;
+            opacity: 0;
+            transition: opacity 0.35s ease;
+        }
+
+        .modal-overlay.active { display: block; opacity: 1; }
+        .modal-container { max-width: 1240px; margin: 0 auto; position: relative; }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 35px;
+            border-bottom: 1px solid var(--border-subtle);
+            padding-bottom: 20px;
+        }
+
+        .modal-title {
+            font-family: var(--font-display);
+            font-size: 1.6rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .modal-close-btn {
+            background: var(--bg-surface);
+            color: var(--text-main);
+            border: 1px solid var(--border-subtle);
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .modal-close-btn:hover {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: #080808;
+            transform: rotate(90deg);
+        }
+
+        .photo-gallery-grid { column-count: 3; column-gap: 20px; width: 100%; }
+        .gallery-thumb-item {
+            break-inside: avoid;
+            margin-bottom: 20px;
+            position: relative;
+            border-radius: 8px;
+            overflow: hidden;
+            cursor: pointer;
+            border: 1px solid var(--border-subtle);
+            background-color: var(--bg-surface);
+            transition: transform 0.35s, border-color 0.35s;
+        }
+
+        .gallery-thumb-item img { width: 100%; height: auto; display: block; object-fit: cover; transition: transform 0.6s; }
+        .gallery-thumb-item:hover { transform: translateY(-4px); border-color: var(--accent); }
+        .gallery-thumb-item:hover img { transform: scale(1.04); }
+
+        .lightbox-view { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 70vh; position: relative; }
+
+        .lightbox-back-btn {
+            align-self: flex-start;
+            margin-bottom: 20px;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-main);
+            padding: 10px 22px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: var(--font-body);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s;
+        }
+
+        .lightbox-back-btn:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .lightbox-media-wrapper { position: relative; display: flex; align-items: center; justify-content: center; width: 100%; max-height: 75vh; }
+
+        .lightbox-img-full {
+            max-width: 90vw;
+            max-height: 75vh;
+            border-radius: 6px;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.85);
+            object-fit: contain;
+            user-select: none;
+        }
+
+        .lightbox-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(17, 17, 17, 0.8);
+            color: var(--text-main);
+            border: 1px solid var(--border-subtle);
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            cursor: pointer;
+            z-index: 10;
+            transition: all 0.3s;
+        }
+
+        .lightbox-arrow:hover {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: #080808;
+        }
+        .lightbox-arrow.prev { left: 10px; }
+        .lightbox-arrow.next { right: 10px; }
+        .lightbox-counter {
+            margin-top: 18px;
+            color: var(--accent);
+            font-size: 0.82rem;
+            letter-spacing: 3px;
+            font-weight: 500;
+        }
+
+        .video-section-title, .photo-section-title {
+            font-family: var(--font-display);
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--accent);
+            margin: 35px 0 18px 0;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+        .video-section-title:first-child, .photo-section-title:first-child { margin-top: 0; }
+        .video-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 25px; }
+        .video-card { background: var(--bg-surface); border-radius: 8px; overflow: hidden; border: 1px solid var(--border-subtle); }
+        .video-wrapper { position: relative; width: 100%; aspect-ratio: 16/9; }
+        .video-wrapper iframe { width: 100%; height: 100%; border: none; }
+
+        /* --- RESPONSIVE MOBILE --- */
+        @media (max-width: 900px) {
+            .card.span-7, .card.span-5, .card.span-6 {
+                grid-column: span 12;
+                aspect-ratio: 16/10;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-wrapper { top: 12px; padding: 0 12px; }
+            .navbar { padding: 12px 18px; }
+            .nav-brand { display: none; }
+            .nav-links { gap: 16px; }
+            .nav-links a { font-size: 0.7rem; letter-spacing: 1px; }
+            .nav-socials { gap: 14px; }
+
+            .hero { height: 82vh; padding-bottom: 50px; background-attachment: scroll; }
+            .hero-subtitle { font-size: 0.78rem; flex-wrap: wrap; gap: 10px; }
+            .scroll-hint { display: none; }
+
+            .section-header { flex-direction: column; align-items: flex-start; gap: 8px; }
+            .card-overlay { flex-direction: column; align-items: flex-start; justify-content: flex-end; padding: 22px; }
+            .card-text-group { max-width: 100%; }
+            .card-title { font-size: 1.2rem; }
+            .card-action-pill { padding: 8px 16px; font-size: 0.65rem; }
+
+            .footer-grid { grid-template-columns: 1fr; gap: 40px; }
+            .copyright { flex-direction: column; gap: 10px; text-align: center; }
+            .photo-gallery-grid { column-count: 1; }
+            .video-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR CAPSULE FLOTTANTE -->
+    <div class="nav-wrapper">
+        <nav class="navbar">
+            <a href="index.html" class="nav-brand">
+                <span class="rec-dot"></span>
+                Gaspard Boissinot
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html" class="active">Audiovisuel</a></li>
+                <li><a href="generic.html">À propos</a></li>
+                <li><a href="elements.html">Contact</a></li>
+            </ul>
+            <div class="nav-socials">
+                <a href="https://www.linkedin.com/in/gaspard-boissinot-57aab1403/" target="_blank" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                <a href="https://www.youtube.com/@ormission" target="_blank" title="YouTube"><i class="fab fa-youtube"></i></a>
+                <a href="https://www.instagram.com/gaspard._b" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>
+            </div>
+        </nav>
+    </div>
+
+    <!-- HERO SECTION CINÉMASCOPE -->
+    <section class="hero">
+        <div class="hero-content">
+            <span class="hero-kicker">Portfolio &bull; Édition 2026</span>
+            <h1 class="hero-title">Gaspard<br>Boissinot</h1>
+            <div class="hero-bottom-bar">
+                <p class="hero-subtitle">
+                    Audiovisuel
+                    <span class="sep">/</span>
+                    Réalisation
+                    <span class="sep">/</span>
+                    Photographie
+                </p>
+                <a href="#portfolio" class="scroll-hint">
+                    Explorer les projets <i class="fas fa-arrow-down"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- GRILLE PORTFOLIO ÉDITORIALE -->
+    <main class="container" id="portfolio">
+        <div class="section-header">
+            <h2 class="section-title">Sélection de travaux</h2>
+            <span class="section-meta">09 Catégories &mdash; Vidéo & Photo</span>
+        </div>
+
+        <div class="portfolio-grid">
+
+            <!-- 01. Courts-Métrages (Pleine largeur) -->
+            <div class="card card-dod" onclick="openVideoModal('courts_metrages')">
+                <span class="card-index">01 // FICTION</span>
+                <div class="card-inner">
+                    <img class="card-img" src="images/DÖD.jpg" alt="Courts-métrages" loading="lazy" decoding="async">
+                    <div class="card-overlay">
+                        <div class="card-text-group">
+                            <h3 class="card-title">Courts-Métrages</h3>
+                            <p class="card-subtitle">Projets cinématographiques & fictions</p>
+                        </div>
+                        <span class="card-action-pill">
+                            Visionner <span class="arrow-icon">&#8599;</span>
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 02. Portraits (Asymétrique 7/12) -->
+            <div class="card span-7" onclick="openPhotoModal('portraits', 'Portraits')">
+                <span class="card-index">02 // PHOTO</span>
+                <div class="card-inner">
+                    <img class="card-img" src="images/portrait1.jpg" alt="Portraits" loading="lazy" decoding="async">
+                    <div class="card-overlay">
+                        <div class="card-text-group">
+                            <h3 class="card-title">Portraits</h3>
+                            <p class="card-subtitle">Série photographique humaine</p>
+                        </div>
+                        <span class="card-action-pill">
+                            Galerie <span class="arrow-icon">&#8599;</span>
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 03. Noir & Blanc (Asymétrique 5/12) -->
+            <div class="card span-5" onclick="openPhotoModal('nb', 'Noir & Blanc')">
+                <span class="card-index">03 // PHOTO</span>
+                <div class="card-inner">
+                    <img class="card-img" src="images/nb3.jpg" alt="Noir & Blanc" loading="lazy" decoding="async">
+                    <div class="card-overlay">
+                        <div class="card-text-group">
+                            <h3 class="card-title">Noir & Blanc</h3>
+                            <p class="card-subtitle">Contrastes & ombres</p>
+                        </div>
+                        <span class="card-action-pill">
+                            Galerie <span class="arrow-icon">&#8599;</span>
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 04. Architecture (Asymétrique 5/12) -->
+            <div class="card span-5" onclick="openPhotoModal('architecture', 'Architecture')">
+                <span class="card-index">04 // PHOTO</span>
+                <div class="card-inner">
+                    <img class="card-img adjust-archi4" src="images/archi4.jpg" alt="Architecture" loading="lazy" decoding="async">
+                    <div class="card-overlay">
+                        <div class="card-text-group">
+                            <h3 class="card-title">Architecture</h3>
+                            <p class="card-subtitle">Structures & Perspectives</p>
+                        </div>
+                        <span class="card-action-pill">
+                            Galerie <span class="arrow-icon">&#8599;</span>
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 05. Street & Reportage (Asymétrique 7/12) -->
+            <div class="card span-7" onclick="openPhotoModal('street_reportage', 'Street & Reportage')">
+                <span class="card-index">05 // REPORTAGE</span>
+                <div class="card-inner">
+                    <img class="card-img" src="images/street1.jpg" alt="Street et Reportage" loading="lazy" decoding="async">
+                    <div class="card-overlay">
+                        <div class="card-text-group">
+                            <h3 class="card-title">Street & Reportage</h3>
+                            <p class="card-subtitle">Mouvements sociaux, manifs & vie urbaine</p>
+                        </div>
+                        <span class="card-action-pill">
+                            Galerie <span class="arrow-icon">&#8599;</span>
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 06. Pose Longue (Duo 6/12) -->
+            <div class="card span-6" onclick="openPhotoModal('pose_longue', 'Pose Longue')">
+                <span class="card-index">06 // EXPÉRIMENTAL</span>
+                <div class="card-inner">
+                    <img class="card-img" src="images/flou8.jpg" alt="Pose Longue" loading="lazy" decoding="async">
+                    <div class="card-overlay">
+                        <div class="card-text-group">
+                            <h3 class="card-title">Pose Longue</h3>
+                            <p class="card-subtitle">Mouvement & lumière</p>
+                        </div>
+                        <span class="card-action-pill">
+                            Galerie <span class="arrow-icon">&#8599;</span>
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 07. Nature & Urbex (Duo 6/12) -->
+            <div class="card span-6" onclick="openPhotoModal('nature_urbex', 'Nature & Urbex')">
+                <span class="card-index">07 // EXPLORATION</span>
+                <div class="card-inner">
+                    <img class="card-img" src="images/nature9.jpg" alt="Nature et Urbex" loading="lazy" decoding="async">
+                    <div class="card-overlay">
+                        <div class="card-text-group">
+                            <h3 class="card-title">Nature & Urbex</h3>
+                            <p class="card-subtitle">Paysages, flore & vestiges</p>
+                        </div>
+                        <span class="card-action-pill">
+                            Galerie <span class="arrow-icon">&#8599;</span>
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 08. Drone (Asymétrique 7/12) -->
+            <div class="card span-7" onclick="openPhotoModal('drone', 'Prises de vues Drone')">
+                <span class="card-index">08 // AÉRIEN</span>
+                <div class="card-inner">
+                    <img class="card-img" src="images/drone2.jpg" alt="Prises de vues drones" loading="lazy" decoding="async">
+                    <div class="card-overlay">
+                        <div class="card-text-group">
+                            <h3 class="card-title">Drone</h3>
+                            <p class="card-subtitle">Perspectives aériennes</p>
+                        </div>
+                        <span class="card-action-pill">
+                            Galerie <span class="arrow-icon">&#8599;</span>
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 09. Montages Variés (Asymétrique 5/12) -->
+            <div class="card span-5" onclick="openVideoModal('montages_varies')">
+                <span class="card-index">09 // POST-PROD</span>
+                <div class="card-inner">
+                    <img class="card-img cropped-thumbnail" src="https://img.youtube.com/vi/N5z96sImUpc/maxresdefault.jpg" alt="Montages variés - Balade équestre" loading="lazy" decoding="async">
+                    <div class="card-overlay">
+                        <div class="card-text-group">
+                            <h3 class="card-title">Montages Variés</h3>
+                            <p class="card-subtitle">Clips drone & créations</p>
+                        </div>
+                        <span class="card-action-pill">
+                            Visionner <span class="arrow-icon">&#8599;</span>
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="contact-form">
+                <h3 class="footer-heading">Démarrer un projet</h3>
+                <p class="footer-desc">Disponible pour des projets de montage, réalisation, captation ou photographie.</p>
+                <form id="contact-form" action="https://formspree.io/f/mgolaapb" method="POST">
+                    <input type="text" name="name" placeholder="Votre nom" required />
+                    <input type="email" name="email" placeholder="Votre adresse email" required />
+                    <textarea name="message" rows="4" placeholder="Votre message..." required></textarea>
+                    <button type="submit" class="submit-btn">Envoyer le message <span>&#8599;</span></button>
+                    <input type="hidden" name="_subject" value="Nouveau message depuis ton portfolio !" />
+                    <input type="hidden" name="_captcha" value="false">
+                </form>
+            </div>
+            <div class="contact-info-card">
+                <div>
+                    <h3 class="footer-heading" style="margin-bottom: 24px;">Coordonnées</h3>
+                    <div class="info-item">
+                        <span class="info-label">Localisation</span>
+                        <span class="info-value">Lille & Roubaix (59)</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Téléphone</span>
+                        <span class="info-value"><a href="tel:+33624146473">+33 6 24 14 64 73</a></span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Email direct</span>
+                        <span class="info-value"><a href="mailto:gaspboiss@gmail.com">gaspboiss@gmail.com</a></span>
+                    </div>
+                </div>
+                <div style="font-size: 0.8rem; color: var(--text-muted); border-top: 1px solid var(--border-subtle); padding-top: 18px;">
+                    Réponse sous 24 à 48 heures.
+                </div>
+            </div>
+        </div>
+        <div class="copyright">
+            <span>&copy; Gaspard Boissinot &mdash; Tous droits réservés</span>
+            <span>Audiovisuel &bull; Réalisation &bull; Photographie</span>
+        </div>
+    </footer>
+
+    <!-- MODALE -->
+    <div id="modal-overlay" class="modal-overlay" onclick="handleBackdropClick(event)">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h3 class="modal-title" id="modal-title">Galerie</h3>
+                <button class="modal-close-btn" onclick="closeModal()"><i class="fas fa-times"></i></button>
+            </div>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+
+    <script>
+        const photoGalleries = {
+            portraits: {
+                title: "Portraits",
+                sections: [
+                    { heading: null, images: ['images/portrait1.jpg', 'images/portrait2.jpg', 'images/portrait3.jpg', 'images/portrait4.jpg', 'images/portrait5.jpg', 'images/portrait6.jpg', 'images/portrait7.jpg', 'images/portrait8.jpg', 'images/portrait9.jpg', 'images/portrait10.jpg', 'images/portrait11.jpg'] }
+                ]
+            },
+            nb: {
+                title: "Noir & Blanc",
+                sections: [
+                    { heading: null, images: ['images/nb1.jpg', 'images/nb2.jpg', 'images/nb3.jpg', 'images/nb4.jpg'] }
+                ]
+            },
+            architecture: {
+                title: "Architecture",
+                sections: [
+                    { heading: null, images: ['images/archi1.jpg', 'images/archi4.jpg', 'images/archi5.jpg', 'images/archi6.jpg', 'images/archi7.jpg', 'images/archi8.jpg'] }
+                ]
+            },
+            street_reportage: {
+                title: "Street & Reportage",
+                sections: [
+                    { heading: "Street", images: ['images/street1.jpg'] },
+                    { heading: "Mouvements sociaux / Reportage", images: ['images/street2.jpg', 'images/street3.jpg', 'images/street4.jpg'] }
+                ]
+            },
+            pose_longue: {
+                title: "Pose Longue",
+                sections: [
+                    { heading: null, images: ['images/flou1.jpg','images/flou3.jpg', 'images/flou4.jpg', 'images/flou5.jpg', 'images/flou6.jpg', 'images/flou7.jpg', 'images/flou8.jpg'] }
+                ]
+            },
+            nature_urbex: {
+                title: "Nature & Urbex",
+                sections: [
+                    { heading: "Nature", images: ['images/nature1.jpg', 'images/nature2.jpg', 'images/nature3.jpg', 'images/nature4.jpg', 'images/nature5.jpg', 'images/nature6.jpg', 'images/nature7.jpg', 'images/nature8.jpg'] },
+                    { heading: "Urbex", images: ['images/nature9.jpg'] }
+                ]
+            },
+            drone: {
+                title: "Prises de vues Drone",
+                sections: [
+                    { heading: null, images: ['images/drone1.jpg', 'images/drone2.jpg', 'images/drone3.jpg', 'images/drone4.jpg', 'images/drone5.jpg', 'images/drone6.jpg', 'images/drone7.jpg', 'images/drone8.jpg'] }
+                ]
+            }
+        };
+
+        const videoGalleries = {
+            courts_metrages: {
+                title: "Courts-Métrages",
+                sections: [
+                    { heading: null, videos: ["https://www.youtube.com/embed/1Mja8tMPmmc", "https://www.youtube.com/embed/PgySILbVU0c", "https://www.youtube.com/embed/r1Cv7a5lTPU", "https://www.youtube.com/embed/Escy0MCVTmo"] },
+                    { heading: "Projets lycée", videos: ["https://www.youtube.com/embed/838EboJXgMQ", "https://www.youtube.com/embed/s9DObtl3CgE"] }
+                ]
+            },
+            montages_varies: {
+                title: "Montages Variés",
+                sections: [
+                    { heading: null, videos: ["https://www.youtube.com/embed/dMNVtVzXCAg"] },
+                    { heading: "Montages drone", videos: ["https://www.youtube.com/embed/1khe2eo4Kbc", "https://www.youtube.com/embed/N5z96sImUpc"] },
+                    { heading: "Montages jeux vidéo", videos: ["https://www.youtube.com/embed/Z0JBgfGNSEo", "https://www.youtube.com/embed/v4AnSb6EHak", "https://www.youtube.com/embed/yUJhlouEDs4"] }
+                ]
+            }
+        };
+
+        let currentActiveKey = null, flatPhotos = [], currentPhotoIndex = 0, isLightboxView = false, touchStartX = 0, touchEndX = 0;
+
+        function openPhotoModal(key, title) {
+            currentActiveKey = key;
+            const data = photoGalleries[key];
+            if(!data) return;
+
+            flatPhotos = [];
+            data.sections.forEach(sec => {
+                sec.images.forEach(img => flatPhotos.push(img));
+            });
+
+            document.getElementById('modal-title').textContent = title;
+            isLightboxView = false;
+            renderPhotoGrid();
+            showModal();
+        }
+
+        function renderPhotoGrid() {
+            const body = document.getElementById('modal-body');
+            const data = photoGalleries[currentActiveKey];
+            let html = '';
+
+            let globalIndexCounter = 0;
+            data.sections.forEach(sec => {
+                if(sec.heading) html += `<h4 class="photo-section-title">${sec.heading}</h4>`;
+                html += '<div class="photo-gallery-grid">';
+                sec.images.forEach((src) => {
+                    const currentIndex = globalIndexCounter;
+                    html += `<div class="gallery-thumb-item" onclick="openLightbox(${currentIndex})"><img src="${src}" alt="Photo" loading="lazy" decoding="async"></div>`;
+                    globalIndexCounter++;
+                });
+                html += '</div>';
+            });
+            body.innerHTML = html;
+        }
+
+        function openLightbox(index) {
+            isLightboxView = true; currentPhotoIndex = index; renderLightbox();
+        }
+
+        function renderLightbox() {
+            const body = document.getElementById('modal-body');
+            const src = flatPhotos[currentPhotoIndex];
+            body.innerHTML = `
+                <div class="lightbox-view">
+                    <button class="lightbox-back-btn" onclick="backToGrid()"><i class="fas fa-arrow-left"></i> Retour à la galerie</button>
+                    <div class="lightbox-media-wrapper">
+                        <div class="lightbox-arrow prev" onclick="prevPhoto(event)"><i class="fas fa-chevron-left"></i></div>
+                        <img class="lightbox-img-full" src="${src}" alt="Grand format ${currentPhotoIndex + 1}" loading="lazy" decoding="async">
+                        <div class="lightbox-arrow next" onclick="nextPhoto(event)"><i class="fas fa-chevron-right"></i></div>
+                    </div>
+                    <div class="lightbox-counter">${String(currentPhotoIndex + 1).padStart(2, '0')} / ${String(flatPhotos.length).padStart(2, '0')}</div>
+                </div>
+            `;
+        }
+
+        function backToGrid() { isLightboxView = false; renderPhotoGrid(); }
+        function nextPhoto(e) { if(e) e.stopPropagation(); if(flatPhotos.length === 0) return; currentPhotoIndex = (currentPhotoIndex + 1) % flatPhotos.length; renderLightbox(); }
+        function prevPhoto(e) { if(e) e.stopPropagation(); if(flatPhotos.length === 0) return; currentPhotoIndex = (currentPhotoIndex - 1 + flatPhotos.length) % flatPhotos.length; renderLightbox(); }
+
+        function openVideoModal(key) {
+            const data = videoGalleries[key]; if(!data) return;
+            document.getElementById('modal-title').textContent = data.title;
+            const body = document.getElementById('modal-body');
+            let html = '';
+            data.sections.forEach(sec => {
+                if(sec.heading) html += `<h4 class="video-section-title">${sec.heading}</h4>`;
+                html += '<div class="video-grid">';
+                sec.videos.forEach(url => {
+                    html += `<div class="video-card"><div class="video-wrapper"><iframe src="${url}?rel=0" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div></div>`;
+                });
+                html += '</div>';
+            });
+            body.innerHTML = html; showModal();
+        }
+
+        function showModal() { document.getElementById('modal-overlay').classList.add('active'); document.body.style.overflow = 'hidden'; }
+        function closeModal() { document.getElementById('modal-overlay').classList.remove('active'); document.body.style.overflow = 'auto'; document.getElementById('modal-body').innerHTML = ''; isLightboxView = false; }
+        function handleBackdropClick(e) { if(e.target.id === 'modal-overlay') closeModal(); }
+
+        document.addEventListener('keydown', function(e) {
+            const modal = document.getElementById('modal-overlay');
+            if(!modal.classList.contains('active')) return;
+            if(e.key === 'Escape') closeModal();
+            if(isLightboxView) { if(e.key === 'ArrowRight') nextPhoto(); if(e.key === 'ArrowLeft') prevPhoto(); }
+        });
+
+        const modalEl = document.getElementById('modal-overlay');
+        modalEl.addEventListener('touchstart', e => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
+        modalEl.addEventListener('touchend', e => {
+            touchEndX = e.changedTouches[0].screenX;
+            if(isLightboxView) { if(touchEndX < touchStartX - 40) nextPhoto(); if(touchEndX > touchStartX + 40) prevPhoto(); }
+        }, { passive: true });
+
+        const form = document.getElementById("contact-form");
+        if(form) {
+            form.addEventListener("submit", async function(e) {
+                e.preventDefault(); const data = new FormData(form);
+                const response = await fetch(form.action, { method: form.method, body: data, headers: { 'Accept': 'application/json' } });
+                if(response.ok) { alert("Votre message a été envoyé avec succès !"); form.reset(); }
+                else { alert("Une erreur est survenue lors de l'envoi."); }
+            });
+        }
+    </script>
+</body>
+</html>
